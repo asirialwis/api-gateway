@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: api-gateway # This name MUST match the file in Git (api-gateway.yml)
+  config:
+    import: "optional:configserver:http://localhost:8888"
+
+# We also set a local port, though this can be moved to the config repo too
+server:
+  port: 8080
+
+# Expose the gateway's health endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,info,gateway"
