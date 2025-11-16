@@ -14,3 +14,12 @@ management:
     web:
       exposure:
         include: "health,info,gateway"
+
+# 🔑 ADD THIS BLOCK 🔑
+eureka:
+  instance:
+    # Forces the Gateway to register itself using localhost
+    hostname: localhost
+    # Explicitly register with the loopback address
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
